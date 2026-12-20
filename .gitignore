@@ -2,6 +2,8 @@
 /*
 !/.gitignore
 !/README.md
+!/index.html
+!/.nojekyll
 !/package.json
 !/package-lock.json
 !/build-full.mjs
