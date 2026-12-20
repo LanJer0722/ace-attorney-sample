@@ -1,5 +1,5 @@
 {
-  "name": "ace-attorney-sample",
+  "name": "good-game-guide",
   "private": true,
   "scripts": {
     "audit": "node audit-content.mjs",

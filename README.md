@@ -4,7 +4,7 @@
 
 ## 使用
 
-在线阅读地址为 https://lanjer0722.github.io/ace-attorney-sample/ 。手机和电脑均可直接打开，也可以将链接分享给他人。
+在线阅读地址为 https://lanjer0722.github.io/good-game-guide/ 。手机和电脑均可直接打开，也可以将链接分享给他人。
 
 下载仓库后，用浏览器打开 [全案件文字攻略](逆转裁判1-6-全案件文字攻略.html) 即可阅读。HTML 内嵌全部正文、样式与脚本，离线使用无需安装依赖。
 
@@ -15,7 +15,7 @@
 
 阅读记录保存在当前浏览器中。清理浏览器数据、使用无痕模式或移动文件可能使记录失效。
 
-网站通过 GitHub Pages 从 `main` 分支的仓库根目录发布。`index.html` 自动打开完整攻略，后续推送更新后 GitHub Pages 会重新部署。在线版与本地文件的阅读记录分别保存。
+网站通过 GitHub Pages 从 `good-game-guide` 仓库的 `main` 分支根目录发布。`index.html` 自动打开完整攻略，后续推送更新后 GitHub Pages 会重新部署。在线版与本地文件的阅读记录分别保存。
 
 ## 预览
 
