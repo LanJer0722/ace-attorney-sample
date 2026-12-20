@@ -1,187 +1,364 @@
 {
   "counts": [
     {
-      "game": 1,
+      "game": "1",
       "case": 1,
-      "steps": 6,
+      "cards": 6,
       "sections": 1
     },
     {
-      "game": 1,
+      "game": "1",
       "case": 2,
-      "steps": 24,
+      "cards": 24,
       "sections": 4
     },
     {
-      "game": 1,
+      "game": "1",
       "case": 3,
-      "steps": 28,
+      "cards": 28,
       "sections": 6
     },
     {
-      "game": 1,
+      "game": "1",
       "case": 4,
-      "steps": 28,
+      "cards": 28,
       "sections": 6
     },
     {
-      "game": 1,
+      "game": "1",
       "case": 5,
-      "steps": 41,
+      "cards": 41,
       "sections": 9
     },
     {
-      "game": 2,
+      "game": "2",
       "case": 1,
-      "steps": 8,
+      "cards": 8,
       "sections": 2
     },
     {
-      "game": 2,
+      "game": "2",
       "case": 2,
-      "steps": 22,
+      "cards": 22,
       "sections": 8
     },
     {
-      "game": 2,
+      "game": "2",
       "case": 3,
-      "steps": 20,
+      "cards": 20,
       "sections": 8
     },
     {
-      "game": 2,
+      "game": "2",
       "case": 4,
-      "steps": 26,
+      "cards": 26,
       "sections": 8
     },
     {
-      "game": 3,
+      "game": "3",
       "case": 1,
-      "steps": 10,
+      "cards": 10,
       "sections": 2
     },
     {
-      "game": 3,
+      "game": "3",
       "case": 2,
-      "steps": 24,
+      "cards": 24,
       "sections": 5
     },
     {
-      "game": 3,
+      "game": "3",
       "case": 3,
-      "steps": 22,
+      "cards": 22,
       "sections": 5
     },
     {
-      "game": 3,
+      "game": "3",
       "case": 4,
-      "steps": 7,
+      "cards": 7,
       "sections": 2
     },
     {
-      "game": 3,
+      "game": "3",
       "case": 5,
-      "steps": 23,
+      "cards": 23,
       "sections": 9
     },
     {
-      "game": 4,
+      "game": "4",
       "case": 1,
-      "steps": 12,
+      "cards": 12,
       "sections": 2
     },
     {
-      "game": 4,
+      "game": "4",
       "case": 2,
-      "steps": 25,
+      "cards": 25,
       "sections": 5
     },
     {
-      "game": 4,
+      "game": "4",
       "case": 3,
-      "steps": 25,
+      "cards": 25,
       "sections": 4
     },
     {
-      "game": 4,
+      "game": "4",
       "case": 4,
-      "steps": 27,
+      "cards": 27,
       "sections": 5
     },
     {
-      "game": 5,
+      "game": "5",
       "case": 1,
-      "steps": 10,
+      "cards": 10,
       "sections": 2
     },
     {
-      "game": 5,
+      "game": "5",
       "case": 2,
-      "steps": 25,
+      "cards": 25,
       "sections": 4
     },
     {
-      "game": 5,
+      "game": "5",
       "case": 3,
-      "steps": 24,
+      "cards": 24,
       "sections": 4
     },
     {
-      "game": 5,
+      "game": "5",
       "case": 4,
-      "steps": 15,
+      "cards": 15,
       "sections": 4
     },
     {
-      "game": 5,
+      "game": "5",
       "case": 5,
-      "steps": 17,
+      "cards": 17,
       "sections": 3
     },
     {
-      "game": 5,
+      "game": "5",
       "case": 6,
-      "steps": 25,
+      "cards": 25,
       "sections": 6
     },
     {
-      "game": 6,
+      "game": "6",
       "case": 1,
-      "steps": 15,
+      "cards": 15,
       "sections": 1
     },
     {
-      "game": 6,
+      "game": "6",
       "case": 2,
-      "steps": 25,
+      "cards": 25,
       "sections": 2
     },
     {
-      "game": 6,
+      "game": "6",
       "case": 3,
-      "steps": 32,
+      "cards": 32,
       "sections": 4
     },
     {
-      "game": 6,
+      "game": "6",
       "case": 4,
-      "steps": 17,
+      "cards": 17,
       "sections": 1
     },
     {
-      "game": 6,
+      "game": "6",
       "case": 5,
-      "steps": 43,
+      "cards": 43,
       "sections": 4
     },
     {
-      "game": 6,
+      "game": "6",
       "case": 6,
-      "steps": 28,
+      "cards": 28,
       "sections": 4
     }
   ],
-  "tests": "all passed",
+  "search": {
+    "sister": 2,
+    "badge": 12,
+    "larry": 5,
+    "magatama": 49,
+    "specials": 4,
+    "multi": 4,
+    "fingerprint": 31,
+    "fingerprintAfterMore": 31,
+    "deepLink": "#case-1-2~step-10"
+  },
+  "geometry": {
+    "desktopHome": {
+      "cards": [
+        {
+          "x": 396,
+          "y": 105,
+          "top": 105,
+          "bottom": 161,
+          "width": 820,
+          "height": 56
+        },
+        {
+          "x": 396,
+          "y": 171,
+          "top": 171,
+          "bottom": 227,
+          "width": 820,
+          "height": 56
+        },
+        {
+          "x": 396,
+          "y": 237,
+          "top": 237,
+          "bottom": 293,
+          "width": 820,
+          "height": 56
+        },
+        {
+          "x": 396,
+          "y": 303,
+          "top": 303,
+          "bottom": 359,
+          "width": 820,
+          "height": 56
+        },
+        {
+          "x": 396,
+          "y": 369,
+          "top": 369,
+          "bottom": 425,
+          "width": 820,
+          "height": 56
+        },
+        {
+          "x": 396,
+          "y": 435,
+          "top": 435,
+          "bottom": 491,
+          "width": 820,
+          "height": 56
+        }
+      ],
+      "aside": {
+        "x": 192,
+        "y": 105,
+        "top": 105,
+        "bottom": 385.71875,
+        "width": 164,
+        "height": 280.71875
+      },
+      "main": {
+        "x": 396,
+        "y": 105,
+        "top": 105,
+        "bottom": 677.375,
+        "width": 852,
+        "height": 572.375
+      },
+      "input": {
+        "x": 459.53125,
+        "y": 15,
+        "top": 15,
+        "bottom": 55,
+        "width": 460,
+        "height": 40
+      },
+      "search": {
+        "x": 459.53125,
+        "y": 15,
+        "top": 15,
+        "bottom": 55,
+        "width": 460,
+        "height": 40
+      },
+      "placeholder": "搜索游戏、案件、证物或步骤…",
+      "mainTop": 105
+    },
+    "mobileSearchPanel": {
+      "x": 18,
+      "y": 99.390625,
+      "width": 354,
+      "height": 520
+    },
+    "mobileHomeCards": [
+      {
+        "x": 18,
+        "y": 186.984375,
+        "width": 354,
+        "height": 54
+      },
+      {
+        "x": 18,
+        "y": 248.984375,
+        "width": 354,
+        "height": 54
+      },
+      {
+        "x": 18,
+        "y": 310.984375,
+        "width": 354,
+        "height": 54
+      },
+      {
+        "x": 18,
+        "y": 372.984375,
+        "width": 354,
+        "height": 54
+      },
+      {
+        "x": 18,
+        "y": 434.984375,
+        "width": 354,
+        "height": 54
+      },
+      {
+        "x": 18,
+        "y": 496.984375,
+        "width": 354,
+        "height": 54
+      }
+    ]
+  },
+  "redirects": [
+    "index.html → 游戏攻略.html",
+    "旧攻略地址 + #case-2-1 → 新地址并保留深链"
+  ],
+  "tests": [
+    "首页直接显示目录，旧主视觉与统计文案全部移除",
+    "6 部作品、30 个案件、654 个操作小节全部可读，来源与唯一 ID 正常",
+    "搜索“逆转姐妹”首条为案件并可点击进入",
+    "证物关键词“律师徽章”可检索并高亮",
+    "英文关键词不区分大小写",
+    "“特别篇”可定位 5-6 与 6-6",
+    "游戏名搜索支持有无空格",
+    "多关键词空格分隔",
+    "结果超过 20 条时“显示更多”正常加载",
+    "方向键选择、Enter 打开命中步骤",
+    "搜索步骤直达并定位到对应卡片",
+    "无结果提示、Esc 关闭与键盘重新打开",
+    "清除按钮恢复空搜索状态",
+    "移动端搜索面板完整落在视口内",
+    "阅读位置自动保存、重开/刷新恢复，大字号设置持久化",
+    "桌面↔移动端切换后按步骤锚点恢复位置",
+    "案件阶段目录深链跳转正常",
+    "360/390/768/1024/1440 五种宽度 × 37 个路由无横向溢出，目录始终仅游戏名",
+    "移动端作品卡片保持一行一个",
+    "浏览器禁用存储时正常阅读并显示未允许保存"
+  ],
   "errors": [],
-  "requests": []
+  "consoleErrors": [],
+  "requests": [],
+  "screenshots": [
+    "full-home-desktop.png",
+    "full-search-desktop.png",
+    "full-home-mobile.png",
+    "full-case-desktop.png",
+    "full-case-mobile.png"
+  ],
+  "result": "all passed"
 }

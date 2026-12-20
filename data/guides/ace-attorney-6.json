@@ -3,7 +3,7 @@
   "cases": [
     {
       "id": 1,
-      "title": "逆转的异国",
+      "title": "逆转的异国人",
       "sections": [
         {
           "title": "法庭",
@@ -813,7 +813,7 @@
     },
     {
       "id": 4,
-      "title": "逆转的说书人",
+      "title": "逆转的表演厅",
       "sections": [
         {
           "title": "法庭",
@@ -1483,7 +1483,8 @@
     },
     {
       "id": 6,
-      "title": "跨越时空的逆转（特别篇）",
+      "title": "跨越时空的逆转",
+      "special":  true,
       "sections": [
         {
           "title": "第一天调查",

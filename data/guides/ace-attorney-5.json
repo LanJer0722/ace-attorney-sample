@@ -3,7 +3,7 @@
   "cases": [
     {
       "id": 1,
-      "title": "逆转的倒计时",
+      "title": "逆转的倒数",
       "sections": [
         {
           "title": "第1日法庭",
@@ -1095,6 +1095,7 @@
     {
       "id": 6,
       "title": "逆转的归来",
+      "special":  true,
       "sections": [
         {
           "title": "调查第1天 · 虎鲸被告与两组心灵枷锁",

@@ -1,0 +1,40 @@
+{
+  "games": [
+    {
+      "id": "1",
+      "title": "逆转裁判 1",
+      "subtitle": "成步堂龙一的初次法庭",
+      "data": "data/guides/ace-attorney-1.json"
+    },
+    {
+      "id": "2",
+      "title": "逆转裁判 2",
+      "subtitle": "再度站上辩护席",
+      "data": "data/guides/ace-attorney-2.json"
+    },
+    {
+      "id": "3",
+      "title": "逆转裁判 3",
+      "subtitle": "连接过去与现在",
+      "data": "data/guides/ace-attorney-3.json"
+    },
+    {
+      "id": "4",
+      "title": "逆转裁判 4",
+      "subtitle": "王泥喜法介登场",
+      "data": "data/guides/ace-attorney-4.json"
+    },
+    {
+      "id": "5",
+      "title": "逆转裁判 5",
+      "subtitle": "法庭的新篇章",
+      "data": "data/guides/ace-attorney-5.json"
+    },
+    {
+      "id": "6",
+      "title": "逆转裁判 6",
+      "subtitle": "跨越两国的法庭",
+      "data": "data/guides/ace-attorney-6.json"
+    }
+  ]
+}
