@@ -1,0 +1,12 @@
+{
+  "name": "ace-attorney-sample",
+  "private": true,
+  "scripts": {
+    "audit": "node audit-content.mjs",
+    "build": "node build-full.mjs",
+    "test": "node test-full.mjs"
+  },
+  "dependencies": {
+    "playwright": "^1.66.1"
+  }
+}

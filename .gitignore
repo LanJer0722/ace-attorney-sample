@@ -1,0 +1,21 @@
+# Publish only the final guide, its build inputs, and validation assets.
+/*
+!/.gitignore
+!/README.md
+!/package.json
+!/package-lock.json
+!/build-full.mjs
+!/full-case-runtime.js
+!/audit-content.mjs
+!/test-full.mjs
+!/content-audit.json
+!/full-validation.json
+!/full-home-desktop.png
+!/full-case-desktop.png
+!/full-case-mobile.png
+!/逆转裁判1-6-全案件文字攻略.html
+!/逆转裁判1-6-总框架模板.html
+!/逆转姐妹-纯文字攻略样板.html
+!/volumes/
+/volumes/*
+!/volumes/volume[1-6].json
