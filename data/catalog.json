@@ -35,6 +35,13 @@
       "title": "逆转裁判 6",
       "subtitle": "跨越两国的法庭",
       "data": "data/guides/ace-attorney-6.json"
+    },
+    {
+      "id": "minish-cap",
+      "title": "塞尔达传说：缩小帽",
+      "subtitle": "林克与艾泽罗",
+      "format": "illustrated",
+      "data": "data/guides/minish-cap.json"
     }
   ]
 }

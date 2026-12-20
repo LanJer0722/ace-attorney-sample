@@ -11,9 +11,11 @@ const edge = 'C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe'
 const catalog = JSON.parse((await fs.readFile(new URL('data/catalog.json', root), 'utf8')).replace(/^\uFEFF/, ''));
 const titles = catalog.games.map(game => game.title);
 const expectedCaseIds = [];
+const guides = [];
 for (const entry of catalog.games) {
   const guide = JSON.parse((await fs.readFile(new URL(entry.data, root), 'utf8')).replace(/^\uFEFF/, ''));
   expectedCaseIds.push(guide.cases.map(item => item.id));
+  guides.push(guide);
 }
 const errors = [];
 const consoleErrors = [];
@@ -129,33 +131,143 @@ report.tests.push('首页直接显示目录，旧主视觉与统计文案全部�
 /* ---------- 清单内全部作品、案件与完整内容 ---------- */
 for (let gi = 0; gi < catalog.games.length; gi++) {
   const game = catalog.games[gi];
+  const guide = guides[gi];
+  const illustrated = game.format === 'illustrated';
   await go('game-' + game.id);
   assert.equal(await p.title(), titles[gi] + ' · 游戏攻略');
   assert.equal(await p.locator('h1').textContent(), titles[gi]);
   assert.equal(await p.locator('.case-row').count(), expectedCaseIds[gi].length);
+  if (illustrated) {
+    assert.equal(await p.locator('.case-row .badge').first().textContent(), '图文攻略');
+    assert.match(await p.locator('.lead').textContent(), /图文攻略/);
+  }
   assert.equal(await p.locator('#game-nav a.active').textContent(), titles[gi]);
   assert.equal(await p.locator('aside .chapter-links, #case-side-nav').count(), 0);
-  for (const caseId of expectedCaseIds[gi]) {
+  for (const [caseIndex, caseId] of expectedCaseIds[gi].entries()) {
+    const caseBody = guide.cases[caseIndex];
+    const expectedImages = illustrated
+      ? (caseBody.cover ? 1 : 0) + caseBody.sections.reduce((sum, section) => sum + section.cards.reduce((count, card) => count + (card.images || []).length, 0), 0)
+      : 0;
     await go('case-' + game.id + '-' + caseId);
     const n = await p.locator('.step').count();
-    assert.ok(n >= 5, 'steps ' + game.id + '-' + caseId + ' = ' + n);
+    assert.ok(n >= (illustrated ? 1 : 5), 'steps ' + game.id + '-' + caseId + ' = ' + n);
     const chapters = await p.locator('.chapter').count();
     assert.equal(await p.locator('.chapter-links a[href*="~chapter-"]').count(), chapters);
     assert.ok(await p.locator('.case-sources a').count() >= 1);
     assert.ok((await p.locator('.case-tags').textContent()).includes(n + ' 个操作小节'));
     assert.equal(await p.locator('.placeholder').count(), 0);
-    assert.equal(await p.locator('main img, main svg, main canvas').count(), 0);
+    if (illustrated) {
+      assert.ok(expectedImages >= 2, 'illustrated case should contain a cover and card images');
+      assert.equal(await p.locator('main img').count(), expectedImages, 'all illustrated assets render');
+      assert.equal(await p.locator('.guide-cover img').count(), 1);
+      assert.equal(await p.locator('.guide-shot img').count(), expectedImages - 1);
+      assert.equal(await p.locator('main svg, main canvas').count(), 0);
+      assert.ok((await p.locator('.case-tags').textContent()).includes(expectedImages + ' 张实机截图'));
+      const alts = await p.locator('main img').evaluateAll(images => images.map(image => image.alt.trim()));
+      assert.ok(alts.length === expectedImages && alts.every(Boolean), 'every image has alt text');
+      const captions = await p.locator('main figcaption').allTextContents();
+      assert.equal(captions.length, expectedImages);
+      assert.ok(captions.every(caption => caption.trim()), 'every image has a caption');
+      await p.evaluate(async () => {
+        for (let y = 0; y < document.documentElement.scrollHeight; y += 600) {
+          scrollTo(0, y);
+          await new Promise(resolve => setTimeout(resolve, 40));
+        }
+      });
+      await p.waitForFunction(() => [...document.querySelectorAll('main img')].every(image => image.complete && image.naturalWidth > 0), null, { timeout: 15000 });
+      const singleWidth = await p.locator('.guide-gallery.is-single').first().evaluate(el => el.getBoundingClientRect().width);
+      assert.ok(singleWidth <= 640.5, 'single-image gallery should be capped at 640px: ' + singleWidth);
+      const multiColumns = await p.locator('.guide-gallery:not(.is-single)').first().evaluate(el => getComputedStyle(el).gridTemplateColumns.split(' ').filter(width => parseFloat(width) > 0).length);
+      assert.ok(multiColumns >= 2, 'multi-image gallery should use multiple columns: ' + multiColumns);
+    } else {
+      assert.equal(await p.locator('main img, main svg, main canvas').count(), 0);
+    }
     assert.equal(await p.locator('#case-side-nav').count(), 0);
     assert.match(await p.title(), / · 游戏攻略$/);
     const ids = await p.locator('[id]').evaluateAll(elements => elements.map(el => el.id));
     assert.equal(new Set(ids).size, ids.length, 'unique IDs ' + game.id + '-' + caseId);
-    report.counts.push({ game: game.id, case: caseId, cards: n, sections: chapters });
+    report.counts.push({ game: game.id, case: caseId, cards: n, sections: chapters, images: expectedImages });
   }
 }
 const totalCases = report.counts.length;
 const totalCards = report.counts.reduce((sum, item) => sum + item.cards, 0);
+const totalImages = report.counts.reduce((sum, item) => sum + item.images, 0);
 assert.ok(titles.length > 0 && totalCases > 0);
-report.tests.push(titles.length + ' 部作品、' + totalCases + ' 个案件、' + totalCards + ' 个操作小节全部可读，来源与唯一 ID 正常');
+report.tests.push(titles.length + ' 部作品、' + totalCases + ' 个案件/章节、' + totalCards + ' 个操作小节全部可读，' + totalImages + ' 张图文图片完整加载，来源与唯一 ID 正常');
+
+/* ---------- 图文样板：封面、章节、搜索与大字号 ---------- */
+const illustratedGame = catalog.games.find(game => game.format === 'illustrated');
+if (illustratedGame) {
+  const illustratedGuide = guides[catalog.games.indexOf(illustratedGame)];
+  const illustratedCase = illustratedGuide.cases[0];
+  const illustratedRoute = 'case-' + illustratedGame.id + '-' + illustratedCase.id;
+  const illustratedCtx = await browser.newContext({ viewport: { width: 1440, height: 1000 } });
+  const ip = await illustratedCtx.newPage();
+  attach(ip);
+  await ip.goto(guideUrl);
+  await ready(ip);
+  await go('home', ip);
+  const illustratedCard = ip.locator('.game-card[href="#game-' + illustratedGame.id + '"]');
+  assert.equal(await illustratedCard.count(), 1);
+  assert.match(await illustratedCard.locator('.game-meta').textContent(), /图文/);
+  await illustratedCard.click();
+  await waitAt('game-' + illustratedGame.id, ip);
+  assert.equal(await ip.locator('h1').textContent(), illustratedGame.title);
+  assert.equal(await ip.locator('.case-row .badge').first().textContent(), '图文攻略');
+  await go(illustratedRoute, ip);
+  await ip.evaluate(() => scrollTo(0, 0));
+  assert.equal(await ip.locator('.guide-cover').count(), 1);
+  assert.equal(await ip.locator('.guide-step').count(), report.counts.find(item => item.game === illustratedGame.id && String(item.case) === String(illustratedCase.id)).cards);
+  assert.ok((await ip.locator('.guide-notice').textContent()).length > 20);
+  assert.ok(await ip.locator('.case-sources a').count() >= 2);
+  assert.ok(await ip.locator('.guide-step').first().locator('.guide-gallery img').count() >= 1);
+
+  const chapterNo = Math.min(4, illustratedCase.sections.length);
+  await go(illustratedRoute + '~chapter-' + chapterNo, ip);
+  const chapterTop = await ip.locator('#chapter-' + chapterNo).evaluate(el => el.getBoundingClientRect().top);
+  assert.ok(Math.abs(chapterTop - 24) < 5, 'illustrated chapter jump top=' + chapterTop);
+
+  await ip.locator('#search-input').fill('Madderpillar');
+  await ip.waitForFunction(() => !document.getElementById('search-results').hidden);
+  let result = ip.locator('.search-result').first();
+  assert.equal(await result.locator('.result-kind').textContent(), '步骤');
+  const bossHref = await result.getAttribute('href');
+  assert.ok(bossHref.startsWith('#' + illustratedRoute + '~step-'), bossHref);
+  await result.click();
+  await waitAt(bossHref, ip);
+  const bossTarget = bossHref.split('~')[1];
+  await ip.waitForFunction(id => {
+    const target = document.getElementById(id);
+    return target && [...target.querySelectorAll('img')].every(image => image.complete && image.naturalWidth > 0);
+  }, bossTarget, { timeout: 15000 });
+  const bossTop = await ip.locator('#' + bossTarget).evaluate(el => el.getBoundingClientRect().top);
+  assert.ok(bossTop >= 0 && bossTop < 300, 'illustrated search deep link top=' + bossTop);
+
+  await ip.locator('#search-input').fill('艾泽罗的台词');
+  await ip.waitForFunction(() => !document.getElementById('search-results').hidden);
+  result = ip.locator('.search-result').first();
+  assert.equal(await result.locator('.result-kind').textContent(), '步骤');
+  const captionHref = await result.getAttribute('href');
+  assert.ok(captionHref.startsWith('#' + illustratedRoute + '~step-'), captionHref);
+  assert.ok((await result.locator('mark').allTextContents()).some(text => text.includes('艾泽罗')));
+
+  await ip.locator('#search-input').fill('缩小帽');
+  await ip.waitForFunction(() => !document.getElementById('search-results').hidden);
+  result = ip.locator('.search-result').first();
+  assert.equal(await result.locator('.result-kind').textContent(), '游戏');
+  assert.equal((await result.locator('.result-title').textContent()).trim(), illustratedGame.title);
+  await ip.locator('#search-input').press('Escape');
+
+  await go(illustratedRoute, ip);
+  await ip.locator('#font-size').click();
+  assert.equal(await ip.locator('#font-size').getAttribute('aria-pressed'), 'true');
+  const illustratedFont = await ip.locator('.guide-step').first().evaluate(el => parseFloat(getComputedStyle(el).fontSize));
+  const illustratedCaptionFont = await ip.locator('.guide-shot figcaption').first().evaluate(el => parseFloat(getComputedStyle(el).fontSize));
+  assert.ok(illustratedFont >= 18 && illustratedCaptionFont >= 14, 'large text should enlarge illustrated steps and captions');
+  assert.equal(await ip.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
+  report.tests.push('图文样板：封面、步骤图、章节跳转、关键词/截图说明搜索与大字号均正常');
+  await illustratedCtx.close();
+}
 
 /* ---------- 关键词搜索 ---------- */
 await go('home');
@@ -392,6 +504,21 @@ await go('home', shot);
 await go('case-1-2', shot);
 await shot.evaluate(() => scrollTo(0, 0));
 await shot.screenshot({ path: fileURLToPath(new URL('full-case-mobile.png', root)), fullPage: false });
+if (illustratedGame) {
+  const previewRoute = 'case-' + illustratedGame.id + '-' + guides[catalog.games.indexOf(illustratedGame)].cases[0].id;
+  await shot.setViewportSize({ width: 1440, height: 1000 });
+  await go(previewRoute, shot);
+  await shot.evaluate(() => scrollTo(0, 0));
+  await shot.mouse.move(1435, 995);
+  await shot.waitForTimeout(250);
+  await shot.screenshot({ path: fileURLToPath(new URL('zelda-preview-desktop.png', root)), fullPage: false });
+  await shot.setViewportSize({ width: 390, height: 844 });
+  await go(previewRoute, shot);
+  await shot.evaluate(() => scrollTo(0, 0));
+  await shot.mouse.move(385, 839);
+  await shot.waitForTimeout(250);
+  await shot.screenshot({ path: fileURLToPath(new URL('zelda-preview-mobile.png', root)), fullPage: false });
+}
 await shotCtx.close();
 
 assert.deepEqual(errors, [], 'page errors');
@@ -401,8 +528,9 @@ report.errors = errors;
 report.consoleErrors = consoleErrors;
 report.requests = requests;
 report.screenshots = ['full-home-desktop.png', 'full-search-desktop.png', 'full-home-mobile.png', 'full-case-desktop.png', 'full-case-mobile.png'];
+if (illustratedGame) report.screenshots.push('zelda-preview-desktop.png', 'zelda-preview-mobile.png');
 report.result = 'all passed';
 await fs.writeFile(new URL('full-validation.json', root), JSON.stringify(report, null, 2));
 await browser.close();
-console.log('PASS ' + report.tests.length + ' groups; ' + totalCases + ' cases, ' + totalCards + ' operation cards; zero page/console errors and zero external requests.');
+console.log('PASS ' + report.tests.length + ' groups; ' + totalCases + ' cases, ' + totalCards + ' operation cards, ' + totalImages + ' illustrated images; zero page/console errors and zero external requests.');
 console.log(JSON.stringify({ search: report.search, geometry: report.geometry.desktopHome.cards.map(card => ({ height: card.height, width: card.width })), tests: report.tests }, null, 2));

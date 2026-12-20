@@ -4,181 +4,253 @@
       "game": "1",
       "case": 1,
       "cards": 6,
-      "sections": 1
+      "sections": 1,
+      "images": 0
     },
     {
       "game": "1",
       "case": 2,
       "cards": 24,
-      "sections": 4
+      "sections": 4,
+      "images": 0
     },
     {
       "game": "1",
       "case": 3,
       "cards": 28,
-      "sections": 6
+      "sections": 6,
+      "images": 0
     },
     {
       "game": "1",
       "case": 4,
       "cards": 28,
-      "sections": 6
+      "sections": 6,
+      "images": 0
     },
     {
       "game": "1",
       "case": 5,
       "cards": 41,
-      "sections": 9
+      "sections": 9,
+      "images": 0
     },
     {
       "game": "2",
       "case": 1,
       "cards": 8,
-      "sections": 2
+      "sections": 2,
+      "images": 0
     },
     {
       "game": "2",
       "case": 2,
       "cards": 22,
-      "sections": 8
+      "sections": 8,
+      "images": 0
     },
     {
       "game": "2",
       "case": 3,
       "cards": 20,
-      "sections": 8
+      "sections": 8,
+      "images": 0
     },
     {
       "game": "2",
       "case": 4,
       "cards": 26,
-      "sections": 8
+      "sections": 8,
+      "images": 0
     },
     {
       "game": "3",
       "case": 1,
       "cards": 10,
-      "sections": 2
+      "sections": 2,
+      "images": 0
     },
     {
       "game": "3",
       "case": 2,
       "cards": 24,
-      "sections": 5
+      "sections": 5,
+      "images": 0
     },
     {
       "game": "3",
       "case": 3,
       "cards": 22,
-      "sections": 5
+      "sections": 5,
+      "images": 0
     },
     {
       "game": "3",
       "case": 4,
       "cards": 7,
-      "sections": 2
+      "sections": 2,
+      "images": 0
     },
     {
       "game": "3",
       "case": 5,
       "cards": 23,
-      "sections": 9
+      "sections": 9,
+      "images": 0
     },
     {
       "game": "4",
       "case": 1,
       "cards": 12,
-      "sections": 2
+      "sections": 2,
+      "images": 0
     },
     {
       "game": "4",
       "case": 2,
       "cards": 25,
-      "sections": 5
+      "sections": 5,
+      "images": 0
     },
     {
       "game": "4",
       "case": 3,
       "cards": 25,
-      "sections": 4
+      "sections": 4,
+      "images": 0
     },
     {
       "game": "4",
       "case": 4,
       "cards": 27,
-      "sections": 5
+      "sections": 5,
+      "images": 0
     },
     {
       "game": "5",
       "case": 1,
       "cards": 10,
-      "sections": 2
+      "sections": 2,
+      "images": 0
     },
     {
       "game": "5",
       "case": 2,
       "cards": 25,
-      "sections": 4
+      "sections": 4,
+      "images": 0
     },
     {
       "game": "5",
       "case": 3,
       "cards": 24,
-      "sections": 4
+      "sections": 4,
+      "images": 0
     },
     {
       "game": "5",
       "case": 4,
       "cards": 15,
-      "sections": 4
+      "sections": 4,
+      "images": 0
     },
     {
       "game": "5",
       "case": 5,
       "cards": 17,
-      "sections": 3
+      "sections": 3,
+      "images": 0
     },
     {
       "game": "5",
       "case": 6,
       "cards": 25,
-      "sections": 6
+      "sections": 6,
+      "images": 0
     },
     {
       "game": "6",
       "case": 1,
       "cards": 15,
-      "sections": 1
+      "sections": 1,
+      "images": 0
     },
     {
       "game": "6",
       "case": 2,
       "cards": 25,
-      "sections": 2
+      "sections": 2,
+      "images": 0
     },
     {
       "game": "6",
       "case": 3,
       "cards": 32,
-      "sections": 4
+      "sections": 4,
+      "images": 0
     },
     {
       "game": "6",
       "case": 4,
       "cards": 17,
-      "sections": 1
+      "sections": 1,
+      "images": 0
     },
     {
       "game": "6",
       "case": 5,
       "cards": 43,
-      "sections": 4
+      "sections": 4,
+      "images": 0
     },
     {
       "game": "6",
       "case": 6,
       "cards": 28,
-      "sections": 4
+      "sections": 4,
+      "images": 0
+    },
+    {
+      "game": "minish-cap",
+      "case": 1,
+      "cards": 13,
+      "sections": 5,
+      "images": 23
+    },
+    {
+      "game": "minish-cap",
+      "case": 2,
+      "cards": 16,
+      "sections": 6,
+      "images": 19
+    },
+    {
+      "game": "minish-cap",
+      "case": 3,
+      "cards": 14,
+      "sections": 7,
+      "images": 18
+    },
+    {
+      "game": "minish-cap",
+      "case": 4,
+      "cards": 16,
+      "sections": 7,
+      "images": 25
+    },
+    {
+      "game": "minish-cap",
+      "case": 5,
+      "cards": 14,
+      "sections": 6,
+      "images": 19
+    },
+    {
+      "game": "minish-cap",
+      "case": 6,
+      "cards": 16,
+      "sections": 6,
+      "images": 20
     }
   ],
   "search": {
@@ -242,23 +314,31 @@
           "bottom": 491,
           "width": 820,
           "height": 56
+        },
+        {
+          "x": 396,
+          "y": 501,
+          "top": 501,
+          "bottom": 557,
+          "width": 820,
+          "height": 56
         }
       ],
       "aside": {
         "x": 192,
         "y": 105,
         "top": 105,
-        "bottom": 385.71875,
+        "bottom": 426.40625,
         "width": 164,
-        "height": 280.71875
+        "height": 321.40625
       },
       "main": {
         "x": 396,
         "y": 105,
         "top": 105,
-        "bottom": 677.375,
+        "bottom": 743.375,
         "width": 852,
-        "height": 572.375
+        "height": 638.375
       },
       "input": {
         "x": 459.53125,
@@ -276,7 +356,7 @@
         "width": 460,
         "height": 40
       },
-      "placeholder": "搜索游戏、案件、证物或步骤…",
+      "placeholder": "搜索游戏、章节、道具或步骤…",
       "mainTop": 105
     },
     "mobileSearchPanel": {
@@ -321,6 +401,12 @@
         "y": 496.984375,
         "width": 354,
         "height": 54
+      },
+      {
+        "x": 18,
+        "y": 558.984375,
+        "width": 354,
+        "height": 54
       }
     ]
   },
@@ -330,7 +416,8 @@
   ],
   "tests": [
     "首页直接显示目录，旧主视觉与统计文案全部移除",
-    "6 部作品、30 个案件、654 个操作小节全部可读，来源与唯一 ID 正常",
+    "7 部作品、36 个案件/章节、743 个操作小节全部可读，124 张图文图片完整加载，来源与唯一 ID 正常",
+    "图文样板：封面、步骤图、章节跳转、关键词/截图说明搜索与大字号均正常",
     "搜索“逆转姐妹”首条为案件并可点击进入",
     "证物关键词“律师徽章”可检索并高亮",
     "英文关键词不区分大小写",
@@ -346,7 +433,7 @@
     "阅读位置自动保存、重开/刷新恢复，大字号设置持久化",
     "桌面↔移动端切换后按步骤锚点恢复位置",
     "案件阶段目录深链跳转正常",
-    "360/390/768/1024/1440 五种宽度 × 37 个路由无横向溢出，目录始终仅游戏名",
+    "360/390/768/1024/1440 五种宽度 × 44 个路由无横向溢出，目录始终仅游戏名",
     "移动端作品卡片保持一行一个",
     "浏览器禁用存储时正常阅读并显示未允许保存"
   ],
@@ -358,7 +445,9 @@
     "full-search-desktop.png",
     "full-home-mobile.png",
     "full-case-desktop.png",
-    "full-case-mobile.png"
+    "full-case-mobile.png",
+    "zelda-preview-desktop.png",
+    "zelda-preview-mobile.png"
   ],
   "result": "all passed"
 }

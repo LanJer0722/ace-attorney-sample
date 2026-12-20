@@ -436,12 +436,42 @@ body.case-reading main { max-width: 815px; }
 .pagination a { max-width: 46%; color: var(--green); font-size: 13px; line-height: 1.8; overflow-wrap: anywhere; }
 .pagination a:last-child { margin-left: auto; text-align: right; }
 
+/* ---------- 图文攻略 ---------- */
+.guide-subtitle { margin: -6px 0 14px; color: var(--green); font-size: 15px; font-weight: 600; line-height: 1.7; }
+.guide-lead { max-width: 690px; margin-bottom: 20px; }
+.guide-cover {
+  margin: 24px 0 0;
+  overflow: hidden;
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  box-shadow: 0 10px 28px rgba(49, 94, 81, .08);
+}
+.guide-cover img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; background: #e9e7de; }
+.guide-cover figcaption { padding: 11px 18px 12px; border-top: 1px solid var(--line); color: var(--muted); font-size: 12.5px; line-height: 1.7; }
+.guide-notice { margin: 18px 0 22px; }
+.guide-page .chapter-links { margin: 24px 0 8px; }
+.guide-step { padding: 24px 28px 26px; }
+.guide-gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  align-items: start;
+  gap: 12px;
+  margin: 16px 0 18px;
+}
+.guide-gallery.is-single { max-width: 640px; }
+.guide-shot { min-width: 0; margin: 0; overflow: hidden; background: #f5f2e9; border: 1px solid var(--line); border-radius: 8px; }
+.guide-shot img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; background: #e9e7de; }
+.guide-shot figcaption { padding: 8px 11px 9px; color: #5f625b; font-size: 12px; line-height: 1.65; }
+.guide-step ol { margin-top: 4px; }
+
 /* ---------- 大字号 ---------- */
 .large-text main { font-size: 18px; }
 .large-text .lead { font-size: 17px; }
 .large-text .step { font-size: 18px; }
 .large-text .step h3 { font-size: 20px; }
 .large-text .step-note, .large-text .testimony, .large-text .answer, .large-text .gain { font-size: 16px; }
+.large-text .guide-shot figcaption, .large-text .guide-cover figcaption { font-size: 14px; }
 
 /* ---------- 响应式 ---------- */
 @media (max-width: 900px) {
@@ -457,6 +487,8 @@ body.case-reading main { max-width: 815px; }
   .search { grid-column: 1 / -1; grid-row: 2; justify-self: stretch; max-width: none; }
   #search-input { height: 39px; font-size: 13px; }
   .search-panel { top: calc(100% + 7px); left: 0; width: 100%; max-height: min(66vh, 520px); transform: none; }
+  .guide-gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .guide-gallery.is-single { grid-template-columns: 1fr; }
 }
 @media (max-width: 640px) {
   .layout { display: block; padding: 18px 18px 45px; }
@@ -489,6 +521,8 @@ body.case-reading main { max-width: 815px; }
   .case-info strong { font-size: 16px; }
   .badge { padding: 2px 7px; }
   .chapter-head small { display: none; }
+  .guide-gallery { grid-template-columns: 1fr; gap: 10px; }
+  .guide-gallery.is-single { max-width: none; }
 }
 @media (max-width: 600px) {
   h1 { font-size: 34px; }
@@ -496,6 +530,10 @@ body.case-reading main { max-width: 815px; }
   .chapter-head h2 { font-size: 23px; }
   .step { padding: 20px 17px; }
   .step h3 { font-size: 17px; }
+  .guide-step { padding: 20px 15px 22px; }
+  .guide-subtitle { font-size: 14px; }
+  .guide-cover figcaption { padding: 10px 14px 11px; }
+  .guide-shot figcaption { font-size: 12.5px; }
   .case-tags { gap: 7px; }
   .chapter-links { gap: 7px; }
   .chapter-links a { padding: 6px 10px; }

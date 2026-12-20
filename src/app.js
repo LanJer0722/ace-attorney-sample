@@ -94,7 +94,7 @@ function updateNav(activeGame) {
 }
 
 function footer() {
-  return '<footer>游戏攻略 · 纯文字通关攻略<br>内容依据第三方资料整理，尚未实机通关验证，各案附资料来源。浏览记录仅保存在当前浏览器，清理数据、无痕模式或移动文件可能导致记录丢失。</footer>';
+  return '<footer>游戏攻略 · 文字与图文通关攻略<br>内容依据第三方资料整理，尚未逐段实机通关验证，各篇附资料来源。浏览记录仅保存在当前浏览器，清理数据、无痕模式或移动文件可能导致记录丢失。</footer>';
 }
 
 function gameCard(g, index) {
@@ -103,7 +103,7 @@ function gameCard(g, index) {
     + '<span class="game-main"><strong class="game-title">' + esc(g.title) + '</strong>'
     + (g.subtitle ? '<span class="game-subtitle">' + esc(g.subtitle) + '</span>' : '')
     + '</span>'
-    + '<span class="game-meta">' + g.cases.length + ' 个案件</span>'
+    + '<span class="game-meta">' + (g.format === 'illustrated' ? g.cases.length + ' 篇图文' : g.cases.length + ' 个案件') + '</span>'
     + '<span class="arrow" aria-hidden="true">→</span>'
     + '</a>';
 }
@@ -114,27 +114,32 @@ function home() {
     + '<div class="home">'
     + '<div class="game-list">' + GAMES.map(gameCard).join('') + '</div>'
     + (last ? '<a class="resume" href="#' + esc(store.lastCase) + '"><small>上次读到</small><strong>' + esc(last.g.title) + ' · ' + esc(last.c.title) + '</strong><span class="resume-go">继续阅读 →</span></a>' : '')
-    + '<div class="notice">全站为纯文字通关攻略，直接展示操作与答案，含完整剧透。可在页面上方按游戏、案件、证物或步骤关键词搜索，阅读位置会自动保存在当前浏览器。</div>'
+    + '<div class="notice">站内既有纯文字攻略，也有图文攻略，均直接展示通关操作与答案，含完整剧透。可在页面上方按游戏、章节、道具、机关或步骤关键词搜索，阅读位置会自动保存在当前浏览器。</div>'
     + footer()
     + '</div>';
 }
 
 function caseRows(g) {
+  const illustrated = g.format === 'illustrated';
   return '<ol class="case-list">' + g.cases.map(c =>
     '<li><a class="case-row" href="#case-' + esc(g.id) + '-' + esc(c.id) + '">'
-    + '<span class="case-no">' + (c.special ? '特别篇' : '第 ' + esc(c.id) + ' 话') + '</span>'
-    + '<span class="case-info"><strong>' + esc(c.title) + '</strong><small>调查 / 法庭 · 详细通关流程</small></span>'
-    + '<span class="badge">文字攻略</span><span class="arrow" aria-hidden="true">→</span>'
+    + '<span class="case-no">' + (illustrated ? '第 ' + esc(c.id) + ' 章' : (c.special ? '特别篇' : '第 ' + esc(c.id) + ' 话')) + '</span>'
+    + '<span class="case-info"><strong>' + esc(c.title) + '</strong><small>' + esc(illustrated ? (c.subtitle || '图文流程攻略') : '调查 / 法庭 · 详细通关流程') + '</small></span>'
+    + '<span class="badge">' + (illustrated ? '图文攻略' : '文字攻略') + '</span><span class="arrow" aria-hidden="true">→</span>'
     + '</a></li>').join('') + '</ol>';
 }
 
 function gamePage(g) {
+  const illustrated = g.format === 'illustrated';
+  const lead = illustrated
+    ? (g.subtitle ? esc(g.subtitle) + '。' : '') + '本篇为图文攻略，共 ' + g.cases.length + ' 个章节，按攻略顺序排列。选择章节开始阅读。'
+    : esc(g.subtitle) + (g.subtitle ? '。' : '') + '共 ' + g.cases.length + ' 个案件，按游戏目录顺序排列。选择案件开始阅读。';
   return '<div class="page">'
     + '<nav class="crumb" aria-label="面包屑"><a href="#home">全部游戏</a> / ' + esc(g.title) + '</nav>'
     + '<div class="eyebrow">游戏攻略</div>'
     + '<h1>' + esc(g.title) + '</h1>'
-    + '<p class="lead">' + esc(g.subtitle) + (g.subtitle ? '。' : '') + '共 ' + g.cases.length + ' 个案件，按游戏目录顺序排列。选择案件开始阅读。</p>'
-    + '<div class="section-heading"><h2>案件目录</h2><span>' + g.cases.length + ' 篇文字攻略</span></div>'
+    + '<p class="lead">' + lead + '</p>'
+    + '<div class="section-heading"><h2>' + (illustrated ? '章节目录' : '案件目录') + '</h2><span>' + g.cases.length + (illustrated ? ' 篇图文攻略' : ' 篇文字攻略') + '</span></div>'
     + caseRows(g)
     + footer()
     + '</div>';
@@ -146,6 +151,7 @@ function casePage(g, c) {
   if (!body) {
     return '<div class="page"><h1>' + esc(c.title) + '</h1><p>此案内容未能加载，请返回游戏目录。</p><p><a href="#game-' + esc(g.id) + '">← 返回 ' + esc(g.title) + '</a></p>' + footer() + '</div>';
   }
+  if (g.format === 'illustrated') return illustratedCasePage(g, c, body);
   const index = g.cases.findIndex(x => String(x.id) === String(c.id));
   const prev = g.cases[index - 1];
   const next = g.cases[index + 1];
@@ -198,6 +204,80 @@ function casePage(g, c) {
     + chapters
     + sources
     + '<nav class="pagination" aria-label="案件翻页">' + prevLink + nextLink + '</nav>'
+    + footer()
+    + '</div>';
+}
+
+function imageHtml(image, eager) {
+  const src = IMAGES[image.src];
+  if (!src) return '';
+  return '<img src="' + src + '" alt="' + esc(image.alt) + '" width="640" height="427" loading="' + (eager ? 'eager' : 'lazy') + '" decoding="async">';
+}
+
+function illustratedCasePage(g, c, body) {
+  const route = 'case-' + g.id + '-' + c.id;
+  const index = g.cases.findIndex(x => String(x.id) === String(c.id));
+  const prev = g.cases[index - 1];
+  const next = g.cases[index + 1];
+  const cardCount = body.sections.reduce((sum, s) => sum + s.cards.length, 0);
+  const imageCount = (body.cover ? 1 : 0) + body.sections.reduce((sum, s) => sum + s.cards.reduce((n, card) => n + (card.images ? card.images.length : 0), 0), 0);
+  const eyebrow = (g.title + ' · ' + (c.subtitle || '图文攻略')).toUpperCase();
+  let stepNo = 0;
+
+  const chapters = body.sections.map((s, si) => {
+    const num = String(si + 1).padStart(2, '0');
+    const cards = s.cards.map(card => {
+      stepNo++;
+      const no = String(stepNo).padStart(3, '0');
+      const steps = card.steps.map(step => '<li>' + rich(step) + '</li>').join('');
+      const images = (card.images || []).filter(image => IMAGES[image.src]);
+      const gallery = images.length
+        ? '<div class="guide-gallery' + (images.length === 1 ? ' is-single' : '') + '">' + images.map(image =>
+            '<figure class="guide-shot">' + imageHtml(image, false)
+            + (image.caption ? '<figcaption>' + esc(image.caption) + '</figcaption>' : '') + '</figure>').join('') + '</div>'
+        : '';
+      return '<article class="step guide-step" id="step-' + stepNo + '">'
+        + '<div class="step-number">STEP ' + no + '</div>'
+        + (card.place ? '<div class="place">' + esc(card.place) + '</div>' : '')
+        + '<h3>' + esc(card.title) + '</h3>'
+        + gallery
+        + '<ol>' + steps + '</ol>'
+        + (card.gain ? '<div class="gain"><strong>获得：</strong>' + rich(card.gain) + '</div>' : '')
+        + (card.note ? '<div class="step-note">注意：' + rich(card.note) + '</div>' : '')
+        + '</article>';
+    }).join('');
+    return '<section class="chapter" id="chapter-' + (si + 1) + '">'
+      + '<header class="chapter-head"><span class="num">' + num + '</span><h2>' + esc(s.title) + '</h2><small>' + s.cards.length + ' 个操作小节 · ' + esc(s.type) + '</small></header>'
+      + cards
+      + '</section>';
+  }).join('');
+
+  const cover = body.cover
+    ? '<figure class="guide-cover">' + imageHtml(body.cover, true)
+      + (body.cover.caption ? '<figcaption>' + esc(body.cover.caption) + '</figcaption>' : '') + '</figure>'
+    : '';
+  const chapterLinks = '<nav class="chapter-links" aria-label="章节导航">'
+    + body.sections.map((s, si) => '<a href="#' + route + '~chapter-' + (si + 1) + '"><span>' + String(si + 1).padStart(2, '0') + '</span> ' + esc(s.title) + '</a>').join('')
+    + '<a href="#' + route + '~case-sources">资料来源</a></nav>';
+  const sources = '<section class="case-sources" id="case-sources"><h2>资料来源</h2><ol>'
+    + body.sources.map(s => '<li><a href="' + esc(s.url) + '" target="_blank" rel="noopener noreferrer">' + esc(s.title) + '</a><div class="source-meta">' + esc(s.url) + '</div></li>').join('')
+    + '</ol></section>';
+  const prevLink = prev ? '<a href="#case-' + esc(g.id) + '-' + esc(prev.id) + '">← ' + esc(prev.title) + '</a>' : '<a href="#game-' + esc(g.id) + '">← 返回游戏目录</a>';
+  const nextLink = next ? '<a href="#case-' + esc(g.id) + '-' + esc(next.id) + '">' + esc(next.title) + ' →</a>' : '<a href="#game-' + esc(g.id) + '">返回游戏目录 →</a>';
+
+  return '<div class="page guide-page">'
+    + '<nav class="crumb" aria-label="面包屑"><a href="#home">全部游戏</a> / <a href="#game-' + esc(g.id) + '">' + esc(g.title) + '</a> / ' + esc(c.title) + '</nav>'
+    + '<div class="eyebrow">' + esc(eyebrow) + '</div>'
+    + '<h1>' + esc(c.title) + '</h1>'
+    + (body.subtitle ? '<p class="guide-subtitle">' + esc(body.subtitle) + '</p>' : '')
+    + (body.intro ? '<p class="lead guide-lead">' + esc(body.intro) + '</p>' : '')
+    + '<div class="case-tags"><span>' + body.sections.length + ' 个阶段</span><span>' + cardCount + ' 个操作小节</span><span>' + imageCount + ' 张实机截图</span><span>' + (storageOK ? '自动保存阅读位置' : '浏览器未允许保存') + '</span></div>'
+    + cover
+    + (body.limitations ? '<div class="notice guide-notice">' + rich(body.limitations) + '</div>' : '')
+    + chapterLinks
+    + chapters
+    + sources
+    + '<nav class="pagination" aria-label="章节翻页">' + prevLink + nextLink + '</nav>'
     + footer()
     + '</div>';
 }
@@ -325,21 +405,27 @@ function getSearchIndex() {
   };
 
   for (const g of GAMES) {
+    const illustrated = g.format === 'illustrated';
     add({
       type: 'game', title: g.title, context: '游戏', href: '#game-' + g.id,
-      fields: [{ label: '简介', text: g.subtitle || '' }, { label: '收录', text: '共 ' + g.cases.length + ' 个案件' }]
+      fields: [{ label: '简介', text: g.subtitle || '' }, { label: '收录', text: '共 ' + g.cases.length + (illustrated ? ' 个章节' : ' 个案件') }]
     });
     const guide = CONTENT[g.id];
     if (!guide || !Array.isArray(guide.cases)) continue;
     for (const c of guide.cases) {
       const route = 'case-' + g.id + '-' + c.id;
-      const label = c.special ? '特别篇' : '第 ' + c.id + ' 话';
+      const label = illustrated ? '第 ' + c.id + ' 章' : (c.special ? '特别篇' : '第 ' + c.id + ' 话');
       const body = guide.cases.find(x => String(x.id) === String(c.id)) || c;
       const sections = Array.isArray(body.sections) ? body.sections : [];
       const cardCount = sections.reduce((sum, s) => sum + s.cards.length, 0);
+      const caseFields = [{ label: '收录', text: '共 ' + sections.length + ' 个阶段 · ' + cardCount + ' 个操作小节' }, { label: '篇章', text: label }];
+      if (c.subtitle) caseFields.push({ label: '副标题', text: c.subtitle });
+      if (body.intro) caseFields.push({ label: '简介', text: body.intro });
+      if (body.cover?.caption) caseFields.push({ label: '封面说明', text: body.cover.caption });
+      if (body.cover?.alt) caseFields.push({ label: '封面描述', text: body.cover.alt });
       add({
         type: 'case', title: c.title, context: g.title + ' › ' + label, href: '#' + route,
-        fields: [{ label: '收录', text: '共 ' + sections.length + ' 个阶段 · ' + cardCount + ' 个操作小节' }, { label: '篇章', text: label }]
+        kindLabel: illustrated ? '章节' : '案件', fields: caseFields
       });
       let stepNo = 0;
       sections.forEach((s, si) => {
@@ -352,9 +438,13 @@ function getSearchIndex() {
           const fields = card.steps.map((text, i) => ({ label: '步骤 ' + (i + 1), text }));
           if (card.answer) fields.push({ label: '答案', text: card.answer });
           if (card.quote) fields.push({ label: '证言要点', text: card.quote });
-          if (card.gain) fields.push({ label: '获得证物', text: card.gain });
+          if (card.gain) fields.push({ label: illustrated ? '获得' : '获得证物', text: card.gain });
           if (card.note) fields.push({ label: '注意', text: card.note });
           if (card.place) fields.push({ label: '地点', text: card.place });
+          for (const image of card.images || []) {
+            if (image.caption) fields.push({ label: '图片说明', text: image.caption });
+            if (image.alt) fields.push({ label: '图片描述', text: image.alt });
+          }
           add({
             type: 'step', title: card.title, context: g.title + ' › ' + c.title + ' › ' + s.title,
             href: '#' + route + '~step-' + stepNo, fields
@@ -481,7 +571,7 @@ function renderSearchResult(entry, index, terms, active) {
     ? '<span class="result-snippet">' + (field.label ? '<span class="snippet-label">' + esc(field.label) + '</span>' : '') + makeSnippet(field, terms) + '</span>'
     : '';
   return '<a class="search-result' + (index === active ? ' is-active' : '') + '" id="search-option-' + index + '" role="option" aria-selected="' + (index === active) + '" href="' + esc(entry.href) + '" data-index="' + index + '" tabindex="-1">'
-    + '<span class="result-kind kind-' + entry.type + '">' + TYPE_LABEL[entry.type] + '</span>'
+    + '<span class="result-kind kind-' + entry.type + '">' + esc(entry.kindLabel || TYPE_LABEL[entry.type]) + '</span>'
     + '<span class="result-body"><strong class="result-title">' + highlightRaw(entry.title, terms) + '</strong>'
     + '<span class="result-context">' + esc(entry.context) + '</span>' + snippet + '</span>'
     + '<span class="result-arrow" aria-hidden="true">→</span></a>';
@@ -490,7 +580,7 @@ function renderSearchResult(entry, index, terms, active) {
 function renderSearchPanel() {
   const { results, terms, shown, active, query } = searchState;
   if (!results.length) {
-    panel.innerHTML = '<div class="search-empty" role="status">未找到与“<strong>' + esc(query.trim()) + '</strong>”相关的内容<small>试试更短的关键词，或搜索游戏名、案件名、证物与人物名</small></div>';
+    panel.innerHTML = '<div class="search-empty" role="status">未找到与“<strong>' + esc(query.trim()) + '</strong>”相关的内容<small>试试更短的关键词，或搜索游戏名、章节名、道具、机关与步骤</small></div>';
     panel.hidden = false;
     searchInput.setAttribute('aria-expanded', 'true');
     searchInput.removeAttribute('aria-activedescendant');
